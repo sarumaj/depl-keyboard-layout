@@ -43,7 +43,7 @@ jobs:
             v[0-9]*.[0-9]*.[0-9]*) version=${TAG#v} ;;
             *) echo "::error::$TAG is not a release tag (vX.Y.Z)"; exit 1 ;;
           esac
-          pip install -r requirements.txt
+          pip install --require-hashes --no-deps -r requirements.txt
           python scripts/build.py --version "$version"
       - name: Check them against xkb's de(pl)
         run: |

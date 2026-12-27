@@ -1,0 +1,4 @@
+# What scripts/build.py needs: Kalamine, which makes the Windows and Linux drivers from
+# layout/depl.toml. requirements.txt is compiled from this file by pip-compile (pip-tools,
+# README.md, Build), with Kalamine and its dependencies pinned and hashed.
+kalamine
