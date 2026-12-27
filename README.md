@@ -68,11 +68,27 @@ makes the Windows and Linux drivers from it. The Mac layout is Apple's German
 ships it) with the recipe's Polish letters put on Option:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r requirements.txt
 # dist/: .klc, .ahk, depl.bundle, xkb, .svg
 .venv/bin/python scripts/build.py
 # Still xkb's de(pl)? Needs xkbcli, xkb-data and x11proto-dev.
 scripts/check.py
+```
+
+`requirements.in` names Kalamine; `requirements.txt` is compiled from it by
+[pip-tools](https://pip-tools.readthedocs.io/)' `pip-compile`, with Kalamine and
+its dependencies at exact versions and with their hashes, and CI fails when the
+two disagree. To add or update a package, edit `requirements.in` and compile
+again with Python 3.13 (CI's) and the pip-tools CI pins
+(`.forgejo/workflows/build.yml`); `--upgrade-package <name>` raises one, else
+pip-compile keeps the pinned versions. Renovate does the same in its pull
+requests.
+
+```bash
+python3.13 -m venv /tmp/pip-tools
+/tmp/pip-tools/bin/pip install pip==26.3 pip-tools==7.7.0
+/tmp/pip-tools/bin/pip-compile --generate-hashes --strip-extras --allow-unsafe \
+  --output-file=requirements.txt requirements.in
 ```
 
 The installers need their systems: `scripts/build-windows.ps1` compiles the

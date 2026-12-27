@@ -6,7 +6,8 @@
 name: build
 "on":
   push:
-    branches: [main]
+    # renovate/all-patch: Renovate's patches merge without a pull request once this passes.
+    branches: [main, renovate/all-patch]
   pull_request:
   workflow_dispatch:
 
@@ -20,9 +21,19 @@ jobs:
         uses: https://github.com/actions/setup-python@v7
         with:
           python-version: "3.13"
+      # requirements.txt is pip-compile's output from requirements.in (README.md, Build): compiled
+      # again, by the same pip-tools, it must not change. pip-compile keeps the pins of the
+      # existing file, so this fails only where the two files disagree.
+      - name: requirements.txt is up to date
+        run: |
+          python -m venv /tmp/pip-tools
+          /tmp/pip-tools/bin/pip install -q pip==26.3 pip-tools==7.7.0
+          /tmp/pip-tools/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe \
+            --output-file=requirements.txt requirements.in
+          git diff --exit-code requirements.txt
       - name: Build the layouts
         run: |
-          pip install -r requirements.txt
+          pip install --require-hashes --no-deps -r requirements.txt
           python scripts/build.py
       - name: Check them against xkb's de(pl)
         run: |

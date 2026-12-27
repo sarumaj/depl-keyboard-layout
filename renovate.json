@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>dawid/renovate-config"
+  ],
+  "pip-compile": {
+    "description": "requirements.txt is compiled from requirements.in (README.md, Build): Renovate updates requirements.in and compiles again with pip-compile, so that a package's dependencies move with it. With Python 3.13, CI's, and CI's pip-tools",
+    "managerFilePatterns": ["/(^|/)requirements\\.txt$/"]
+  },
+  "pip_requirements": {
+    "description": "Not on the compiled requirements.txt, which pip-compile writes (above)",
+    "enabled": false
+  },
+  "constraints": {
+    "python": "==3.13.*",
+    "pipTools": "==7.7.0"
+  }
+}
