@@ -20,7 +20,7 @@ jobs:
       - name: Install Python
         uses: https://github.com/actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       # requirements.txt is pip-compile's output from requirements.in (README.md, Build): compiled
       # again, by the same pip-tools, it must not change. pip-compile keeps the pins of the
       # existing file, so this fails only where the two files disagree.
