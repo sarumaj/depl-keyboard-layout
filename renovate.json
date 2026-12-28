@@ -4,7 +4,7 @@
     "local>dawid/renovate-config"
   ],
   "pip-compile": {
-    "description": "requirements.txt is compiled from requirements.in (README.md, Build): Renovate updates requirements.in and compiles again with pip-compile, so that a package's dependencies move with it. With Python 3.13, CI's, and CI's pip-tools",
+    "description": "requirements.txt is compiled from requirements.in (README.md, Build): Renovate updates requirements.in and compiles again with pip-compile, so that a package's dependencies move with it. With Python 3.15, CI's, and CI's pip-tools",
     "managerFilePatterns": ["/(^|/)requirements\\.txt$/"]
   },
   "pip_requirements": {
