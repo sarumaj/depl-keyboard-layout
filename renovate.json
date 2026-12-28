@@ -12,7 +12,7 @@
     "enabled": false
   },
   "constraints": {
-    "python": "==3.13.*",
+    "python": "=3.15.3",
     "pipTools": "==7.7.0"
   }
 }
